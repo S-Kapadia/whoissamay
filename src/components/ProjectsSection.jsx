@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../data'
-import Frame from './Frame'
-import Divider from './Divider'
+import Panel from './Panel'
+import SectionTitle from './SectionTitle'
 import InventoryList from './InventoryList'
 import WipPanel from './WipPanel'
 
@@ -11,21 +11,21 @@ function ProjectDetail({ item }) {
   }
 
   return (
-    <Frame className="flex h-full flex-col items-start gap-2 px-10 py-10 text-left">
-      <h3 className="text-3xl">{item.name}</h3>
-      <div className="flex flex-wrap gap-2">
-        {item.tags.map((tag) => (
-          <span key={tag} className="label border border-cyan/30 px-2 py-0.5 text-[11px] text-cyan">
+    <Panel className="flex h-full flex-col items-start gap-5 px-10 py-10">
+      <h3 className="text-2xl font-light text-text sm:text-3xl">{item.name}</h3>
+      <p className="text-xs text-muted">
+        {item.tags.map((tag, index) => (
+          <span key={tag}>
+            {index > 0 && <span className="px-1.5 text-muted/50">&middot;</span>}
             {tag}
           </span>
         ))}
-      </div>
-      <Divider className="my-4" />
+      </p>
       <ul className="flex flex-col gap-3">
         {item.bullets.map((bullet) => (
-          <li key={bullet} className="flex gap-3 text-parchment">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold/70" aria-hidden="true" />
-            <span>{bullet}</span>
+          <li key={bullet} className="flex gap-3 text-text">
+            <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-muted/60" aria-hidden="true" />
+            <span className="text-[15px] leading-relaxed">{bullet}</span>
           </li>
         ))}
       </ul>
@@ -34,12 +34,12 @@ function ProjectDetail({ item }) {
           href={item.link}
           target="_blank"
           rel="noreferrer"
-          className="label glow mt-4 border border-gold/30 bg-panel px-4 py-2 text-xs text-gold"
+          className="text-sm text-muted underline decoration-transparent underline-offset-4 transition-colors hover:text-cyan hover:decoration-cyan"
         >
           View project
         </a>
       )}
-    </Frame>
+    </Panel>
   )
 }
 
@@ -49,37 +49,44 @@ export default function ProjectsSection({ isDesktop }) {
 
   if (!isDesktop) {
     return (
-      <div className="flex flex-col gap-6">
-        {projects.map((item) => (
-          <div key={item.id}>
-            <ProjectDetail item={item} />
-          </div>
-        ))}
+      <div className="flex flex-col gap-10">
+        <SectionTitle size="md">Projects</SectionTitle>
+        <div className="flex flex-col gap-6">
+          {projects.map((item) => (
+            <div key={item.id}>
+              <ProjectDetail item={item} />
+            </div>
+          ))}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="grid h-full grid-cols-[minmax(0,280px)_1fr] gap-6">
-      <InventoryList
-        ariaLabel="Projects"
-        items={projects}
-        selectedId={selectedId}
-        onSelect={setSelectedId}
-        renderItem={(item) => (
-          <>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-base text-parchment">{item.name}</span>
+    <div className="flex flex-col gap-8">
+      <SectionTitle size="md">Projects</SectionTitle>
+      <div className="grid grid-cols-[minmax(0,260px)_1fr] gap-8">
+        <InventoryList
+          ariaLabel="Projects"
+          items={projects}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          renderItem={(item) => (
+            <div className="flex flex-col gap-1">
+              <span className="text-[15px]">{item.name}</span>
               {item.status === 'wip' && (
-                <span className="label rounded-none border border-sage/40 px-1.5 py-0.5 text-[10px] text-sage">
+                <span className="flex items-center gap-1.5 text-[11px] text-sage">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true" />
                   In development
                 </span>
               )}
             </div>
-          </>
-        )}
-      />
-      <ProjectDetail item={selected} />
+          )}
+        />
+        <div key={selected.id} className="enter-anim h-full">
+          <ProjectDetail item={selected} />
+        </div>
+      </div>
     </div>
   )
 }

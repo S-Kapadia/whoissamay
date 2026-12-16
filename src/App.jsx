@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import TopoBackground from './components/TopoBackground'
+import Landscape from './components/Landscape'
 import TabBar from './components/TabBar'
 import ResumeCorner from './components/ResumeCorner'
 import ProfileSection from './components/ProfileSection'
@@ -75,13 +75,12 @@ export default function App() {
 
   if (!isDesktop) {
     return (
-      <div className="relative min-h-screen px-4 pb-20 pt-20">
-        <TopoBackground />
+      <div className="text-scrim relative min-h-screen px-5 pb-24 pt-20">
+        <Landscape />
         <ResumeCorner />
-        <div className="mx-auto flex max-w-xl flex-col gap-16">
+        <div className="mx-auto flex max-w-xl flex-col gap-20">
           {TABS.map(({ id, label, Component }) => (
-            <section key={id} id={id} aria-label={label} className="flex flex-col gap-6">
-              <h2 className="label text-center text-sm text-muted">{label}</h2>
+            <section key={id} id={id} aria-label={label} className="flex flex-col">
               <Component isDesktop={false} />
             </section>
           ))}
@@ -91,11 +90,11 @@ export default function App() {
   }
 
   return (
-    <div className="relative flex h-screen flex-col overflow-hidden">
-      <TopoBackground />
+    <div className="text-scrim relative flex h-screen flex-col overflow-hidden">
+      <Landscape />
       <ResumeCorner />
       <TabBar tabs={TABS} activeTab={activeTab} onSelect={goToTab} tabRefs={tabRefs} />
-      <main className="flex-1 overflow-y-auto px-10 py-10">
+      <main className="flex-1 overflow-y-auto px-12 pb-10 pt-14 sm:px-16">
         {TABS.map(({ id, Component }) => (
           <div
             key={id}
@@ -103,9 +102,13 @@ export default function App() {
             id={`panel-${id}`}
             aria-labelledby={`tab-${id}`}
             hidden={activeTab !== id}
-            className="mx-auto h-full max-w-5xl"
+            className="max-w-4xl"
           >
-            {activeTab === id && <Component isDesktop />}
+            {activeTab === id && (
+              <div className="enter-anim">
+                <Component isDesktop />
+              </div>
+            )}
           </div>
         ))}
       </main>

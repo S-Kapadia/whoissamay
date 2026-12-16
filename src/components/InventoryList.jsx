@@ -30,12 +30,7 @@ export default function InventoryList({ items, selectedId, onSelect, renderItem,
   }
 
   return (
-    <ul
-      role="listbox"
-      aria-label={ariaLabel}
-      onKeyDown={handleKeyDown}
-      className="flex flex-col gap-2"
-    >
+    <ul role="listbox" aria-label={ariaLabel} onKeyDown={handleKeyDown} className="flex flex-col">
       {items.map((item) => {
         const isSelected = item.id === selectedId
         return (
@@ -50,8 +45,8 @@ export default function InventoryList({ items, selectedId, onSelect, renderItem,
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onSelect(item.id)}
               data-active={isSelected}
-              className={`glow w-full border border-gold/15 bg-panel px-4 py-3 text-left transition-colors ${
-                isSelected ? 'text-parchment' : 'text-muted hover:text-parchment'
+              className={`row-select w-full px-4 py-3 text-left transition-colors ${
+                isSelected ? 'text-text' : 'text-muted hover:text-text'
               }`}
             >
               {renderItem(item, isSelected)}

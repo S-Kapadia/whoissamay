@@ -1,28 +1,19 @@
 import { skills } from '../data'
-import Frame from './Frame'
+import Panel from './Panel'
+import SectionTitle from './SectionTitle'
 
-export default function SkillsSection({ isDesktop }) {
-  const grid = (
-    <div className="grid w-full gap-6 sm:grid-cols-3">
-      {skills.map((group) => (
-        <Frame key={group.group} className="flex flex-col gap-4 px-6 py-6">
-          <h3 className="label text-sm text-cyan">{group.group}</h3>
-          <div className="flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <span
-                key={item}
-                className="border border-gold/25 bg-panel px-3 py-1 text-sm text-parchment"
-              >
-                {item}
-              </span>
-            ))}
+export default function SkillsSection() {
+  return (
+    <div className="flex max-w-2xl flex-col gap-8">
+      <SectionTitle size="md">Skills</SectionTitle>
+      <Panel className="flex flex-col gap-6 px-10 py-10">
+        {skills.map((group) => (
+          <div key={group.group} className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
+            <span className="label w-28 shrink-0 text-[11px] text-muted">{group.group}</span>
+            <p className="text-[15px] text-text">{group.items.join(', ')}</p>
           </div>
-        </Frame>
-      ))}
+        ))}
+      </Panel>
     </div>
   )
-
-  if (!isDesktop) return grid
-
-  return <div className="flex h-full items-center justify-center">{grid}</div>
 }

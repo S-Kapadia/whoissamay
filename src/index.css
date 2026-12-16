@@ -1,17 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #10161d;
-  --color-panel: rgb(20 28 36 / 0.75);
-  --color-parchment: #f4edd3;
-  --color-muted: #a9a38e;
-  --color-gold: #edc870;
-  --color-cyan: #5cb4d1;
-  --color-glow: #9adaf6;
-  --color-sage: #92c582;
+  --color-panel: rgb(8 12 16 / 0.55);
+  --color-text: #eef0ea;
+  --color-muted: #9fb0ad;
+  --color-cyan: #7fd3e6;
+  --color-sage: #90ab93;
 
   --font-display: "Cormorant Garamond", serif;
-  --font-label: "Cinzel", serif;
   --font-body: "Source Sans 3", sans-serif;
 }
 
@@ -24,9 +20,9 @@
 
   body {
     margin: 0;
-    background-color: var(--color-ink);
-    color: var(--color-parchment);
+    color: var(--color-text);
     font-family: var(--font-body);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -34,8 +30,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    color: var(--color-gold);
-    font-weight: 600;
+    font-weight: 400;
+    color: var(--color-text);
   }
 
   a {
@@ -43,59 +39,147 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 1.5px solid var(--color-cyan);
     outline-offset: 2px;
   }
 }
 
 @layer utilities {
   .label {
-    font-family: var(--font-label);
-    letter-spacing: 0.12em;
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.25em;
     text-transform: uppercase;
   }
 
-  .frame {
-    position: relative;
+  .panel {
     background-color: var(--color-panel);
-    border: 1px solid rgb(237 200 112 / 0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 2px;
   }
 
-  .frame::before,
-  .frame::after {
-    content: "";
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    background-color: var(--color-gold);
-    transform: rotate(45deg);
+  .row-select {
+    position: relative;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+    border-left: 2px solid transparent;
   }
 
-  .frame::before {
-    top: -4px;
-    left: -4px;
+  .row-select:hover {
+    background-color: rgb(255 255 255 / 0.04);
   }
 
-  .frame::after {
-    bottom: -4px;
-    right: -4px;
+  .row-select[data-active="true"] {
+    background-color: rgb(255 255 255 / 0.07);
+    border-left-color: var(--color-cyan);
   }
 
-  .glow {
-    transition: box-shadow 200ms ease, border-color 200ms ease;
+  .fade-line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent
+    );
   }
 
-  .glow:hover,
-  .glow[data-active="true"] {
-    border-color: rgb(92 180 209 / 0.6);
-    box-shadow: 0 0 16px 1px rgb(154 218 246 / 0.35);
+  .enter-anim {
+    animation: fade-slide-in 200ms ease-out;
   }
 
-  .topo-bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
+  .text-scrim {
+    text-shadow:
+      0 1px 2px rgb(0 0 0 / 0.65),
+      0 2px 12px rgb(0 0 0 / 0.4);
+  }
+}
+
+.landscape {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landscape-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #0e1a24 0%,
+    #16293490 38%,
+    #1c3340 58%,
+    #5b5a4a 82%,
+    #8a7a5c 100%
+  );
+}
+
+.landscape-star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #eef0ea;
+}
+
+.landscape-star--flicker {
+  animation: star-flicker 9s ease-in-out infinite;
+}
+
+.landscape-hill {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 104%;
+  height: 32vh;
+}
+
+.landscape-hill--far {
+  height: 26vh;
+  filter: blur(3px);
+  opacity: 0.8;
+  animation: drift 110s ease-in-out infinite alternate;
+}
+
+.landscape-hill--mid {
+  height: 29vh;
+  animation: drift 80s ease-in-out infinite alternate;
+}
+
+.landscape-hill--near {
+  height: 33vh;
+  animation: drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes star-flicker {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
   }
 }
 

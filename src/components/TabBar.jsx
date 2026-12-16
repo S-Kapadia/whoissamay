@@ -3,35 +3,37 @@ export default function TabBar({ tabs, activeTab, onSelect, tabRefs }) {
     <div
       role="tablist"
       aria-label="Portfolio sections"
-      className="flex items-center justify-center gap-8 border-b border-gold/20 py-5"
+      className="flex items-center justify-center gap-0 py-6"
     >
-      {tabs.map((tab) => {
+      {tabs.map((tab, index) => {
         const isActive = tab.id === activeTab
         return (
-          <button
-            key={tab.id}
-            ref={(el) => {
-              if (tabRefs) tabRefs.current[tab.id] = el
-            }}
-            type="button"
-            role="tab"
-            id={`tab-${tab.id}`}
-            aria-selected={isActive}
-            aria-controls={`panel-${tab.id}`}
-            tabIndex={0}
-            onClick={() => onSelect(tab.id)}
-            className={`label glow relative border border-transparent px-2 pb-2 text-sm transition-colors ${
-              isActive ? 'text-gold' : 'text-muted hover:text-parchment'
-            }`}
-            data-active={isActive}
-          >
-            {tab.label}
-            <span
-              className={`absolute inset-x-0 -bottom-[21px] h-0.5 transition-opacity ${
-                isActive ? 'bg-gold opacity-100' : 'opacity-0'
+          <div key={tab.id} className="flex items-center">
+            {index > 0 && <span className="mx-3 text-xs text-muted/50" aria-hidden="true">&middot;</span>}
+            <button
+              ref={(el) => {
+                if (tabRefs) tabRefs.current[tab.id] = el
+              }}
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={isActive}
+              aria-controls={`panel-${tab.id}`}
+              tabIndex={0}
+              onClick={() => onSelect(tab.id)}
+              className={`label pb-1.5 text-xs transition-colors ${
+                isActive ? 'text-text' : 'text-muted hover:text-text'
               }`}
-            />
-          </button>
+              style={{ letterSpacing: '0.25em' }}
+            >
+              {tab.label}
+              <span
+                className={`mt-1.5 block h-px transition-opacity ${
+                  isActive ? 'bg-cyan opacity-100' : 'opacity-0'
+                }`}
+              />
+            </button>
+          </div>
         )
       })}
     </div>
